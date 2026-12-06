@@ -1,0 +1,159 @@
+---
+import { invitation } from "../data/invitation";
+import Icon from "./Icon.astro";
+---
+
+<audio data-music src={invitation.music} loop preload="auto"></audio>
+
+<button
+  type="button"
+  class="music-btn"
+  data-music-btn
+  aria-label="Pausar música"
+  aria-pressed="true"
+  hidden
+>
+  <span class="music-btn__bars" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </span>
+  <span class="music-btn__play" aria-hidden="true">
+    <Icon name="play" size={14} strokeWidth={2} />
+  </span>
+</button>
+
+<script>
+  const audio = document.querySelector<HTMLAudioElement>("[data-music]");
+  const btn = document.querySelector<HTMLButtonElement>("[data-music-btn]");
+  const openBtn = document.querySelector<HTMLButtonElement>("[data-open-invite]");
+
+  if (!audio || !btn) throw new Error("Music controls missing");
+
+  audio.volume = 0.55;
+
+  const setPlaying = (playing: boolean) => {
+    btn.setAttribute("aria-pressed", String(playing));
+    btn.setAttribute("aria-label", playing ? "Pausar música" : "Reproducir música");
+    btn.classList.toggle("is-playing", playing);
+  };
+
+  const play = async () => {
+    try {
+      await audio.play();
+      setPlaying(true);
+    } catch {
+      setPlaying(false);
+    }
+  };
+
+  const pause = () => {
+    audio.pause();
+    setPlaying(false);
+  };
+
+  document.body.classList.add("is-locked");
+
+  openBtn?.addEventListener(
+    "click",
+    () => {
+      btn.hidden = false;
+      gsapIn(btn);
+      void play();
+    },
+    { once: true },
+  );
+
+  function gsapIn(el: HTMLElement) {
+    el.animate(
+      [
+        { opacity: 0, transform: "translateY(12px) scale(0.9)" },
+        { opacity: 1, transform: "translateY(0) scale(1)" },
+      ],
+      { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+    );
+  }
+
+  btn.addEventListener("click", () => {
+    if (audio.paused) void play();
+    else pause();
+  });
+</script>
+
+<style>
+  .music-btn {
+    position: fixed;
+    right: 1.1rem;
+    bottom: 1.1rem;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.85rem;
+    height: 2.85rem;
+    border-radius: 999px;
+    background: #000000;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    color: var(--gold-bright);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.16);
+    transition: transform 0.3s var(--ease);
+  }
+
+  .music-btn__bars {
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+
+  .music-btn.is-playing .music-btn__bars {
+    display: inline-flex;
+  }
+
+  .music-btn.is-playing .music-btn__play {
+    display: none;
+  }
+
+  .music-btn__bars span {
+    width: 2px;
+    border-radius: 2px;
+    background: var(--gold);
+    animation: eq 0.9s ease-in-out infinite;
+    transform-origin: bottom;
+  }
+
+  .music-btn__bars span:nth-child(1) {
+    height: 6px;
+  }
+  .music-btn__bars span:nth-child(2) {
+    height: 12px;
+    animation-delay: -0.2s;
+  }
+  .music-btn__bars span:nth-child(3) {
+    height: 8px;
+    animation-delay: -0.4s;
+  }
+
+  .music-btn__play {
+    display: grid;
+    place-items: center;
+    margin-left: 1px;
+  }
+
+  @keyframes eq {
+    0%,
+    100% {
+      transform: scaleY(0.55);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .music-btn {
+      right: 1.5rem;
+      bottom: 1.5rem;
+    }
+  }
+</style>

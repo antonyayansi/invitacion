@@ -1,0 +1,62 @@
+---
+/**
+ * Hidrata dedicaciones y WhatsApp desde ?invitado=Nombre
+ * Si está vacío, deja la invitación genérica.
+ */
+---
+
+<script>
+  import { readGuestFromSearch, guestFirstName } from "../lib/guest";
+  import { buildConfirmMessage, buildWhatsAppUrl } from "../lib/whatsapp";
+
+  const guest = readGuestFromSearch(window.location.search);
+  const roots = document.querySelectorAll<HTMLElement>("[data-guest]");
+  const defaults = document.querySelectorAll<HTMLElement>("[data-guest-default]");
+  const waLinks = document.querySelectorAll<HTMLAnchorElement>("[data-wa-confirm]");
+
+  const hydrateGuest = () => {
+    if (!guest) {
+      roots.forEach((el) => {
+        el.hidden = true;
+      });
+      defaults.forEach((el) => {
+        el.hidden = false;
+      });
+      return;
+    }
+
+    const first = guestFirstName(guest);
+    roots.forEach((el) => {
+      el.hidden = false;
+      el.querySelectorAll<HTMLElement>("[data-guest-name]").forEach((node) => {
+        node.textContent = guest;
+      });
+      el.querySelectorAll<HTMLElement>("[data-guest-first]").forEach((node) => {
+        node.textContent = first;
+      });
+    });
+    defaults.forEach((el) => {
+      el.hidden = true;
+    });
+    document.title = `Graduación · Para ${guest}`;
+  };
+
+  const hydrateWhatsApp = () => {
+    waLinks.forEach((link) => {
+      const phone = link.dataset.waPhone ?? "";
+      const host = link.dataset.waHost || "Antony";
+      if (!phone) {
+        link.hidden = true;
+        return;
+      }
+
+      link.href = buildWhatsAppUrl(phone, buildConfirmMessage(host));
+
+      const label = link.querySelector("[data-wa-label]");
+      if (label) label.textContent = "Confirmar asistencia";
+    });
+  };
+
+  hydrateGuest();
+  hydrateWhatsApp();
+</script>

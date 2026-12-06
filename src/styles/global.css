@@ -1,0 +1,234 @@
+:root {
+  --ink: #f6e7b4;
+  --ink-soft: rgba(246, 231, 180, 0.78);
+  --ink-faint: rgba(246, 231, 180, 0.55);
+  --line: rgba(212, 175, 55, 0.32);
+  --gold: #d4af37;
+  --gold-bright: #f6e7b4;
+  --gold-soft: rgba(212, 175, 55, 0.55);
+  --accent: #d4af37;
+  --accent-deep: #b8922a;
+  --on-accent: #000000;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Cormorant Garamond", "Times New Roman", serif;
+  --font-kicker: "Cinzel", "Times New Roman", serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --max: 36rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--ink);
+  background: #000000;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+body.is-locked .page,
+body.is-locked .footer {
+  visibility: hidden;
+}
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 42% at 50% -8%, rgba(212, 175, 55, 0.16), transparent 58%),
+    radial-gradient(ellipse 55% 36% at 50% 108%, rgba(212, 175, 55, 0.08), transparent 62%),
+    #000000;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Evita que display:grid/flex anule el atributo hidden */
+[hidden] {
+  display: none !important;
+}
+
+.section-kicker {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-kicker);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.section-title {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 6.5vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--gold-bright);
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.2rem 0 0;
+  color: var(--gold);
+}
+
+.ornament__line {
+  width: 3.25rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.7), transparent);
+  opacity: 0.85;
+}
+
+/* Grano monocromo a pantalla completa, al estilo del filtro de Wrapped */
+.grain {
+  position: fixed;
+  inset: -22%;
+  z-index: 55;
+  pointer-events: none;
+  background-image: url("/grain.png");
+  background-repeat: repeat;
+}
+
+.grain--light {
+  background-size: 168px 168px;
+  mix-blend-mode: screen;
+  opacity: 0.28;
+  animation: grain-drift 18s linear infinite alternate;
+}
+
+.grain--dark {
+  z-index: 56;
+  background-size: 214px 214px;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+  animation: grain-drift 24s linear infinite alternate-reverse;
+}
+
+@keyframes grain-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-4%, -3%, 0);
+  }
+}
+
+/* Reveal — GSAP owns these when .has-gsap is on */
+.reveal {
+  opacity: 0;
+}
+
+html:not(.has-gsap) .reveal {
+  transform: translateY(1.15rem);
+  filter: blur(3px);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out),
+    filter 0.9s var(--ease-out);
+}
+
+html:not(.has-gsap) .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.char,
+.word {
+  will-change: transform, opacity;
+}
+
+/* GSAP maneja el hover: apaga transforms CSS que pelean */
+html.has-gsap .btn:hover,
+html.has-gsap .gate__btn:hover,
+html.has-gsap .confirm:hover,
+html.has-gsap .location__cta:hover,
+html.has-gsap .music-btn:hover {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .hero__scroll-dot,
+  .music-btn__bars span,
+  .gate__pulse,
+  .toga__svg,
+  .grain {
+    animation: none !important;
+  }
+
+  .confetti {
+    display: none !important;
+  }
+}

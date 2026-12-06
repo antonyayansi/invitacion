@@ -1,0 +1,54 @@
+---
+import { invitation } from "../data/invitation";
+import Icon from "./Icon.astro";
+---
+
+<footer class="footer">
+  <div class="footer__ornament reveal" aria-hidden="true">
+    <span class="footer__line"></span>
+    <Icon name="sparkles" size={14} strokeWidth={1.5} />
+    <span class="footer__line"></span>
+  </div>
+
+  <p class="footer__name reveal reveal-delay-1">{invitation.name}</p>
+  <p class="footer__note reveal reveal-delay-2">Nos vemos ahí. Te espero.</p>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    z-index: 3;
+    padding: 0 clamp(1.35rem, 5vw, 2.5rem) 4.5rem;
+    text-align: center;
+  }
+
+  .footer__ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+    color: var(--gold);
+  }
+
+  .footer__line {
+    width: 3.25rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.7), transparent);
+  }
+
+  .footer__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--gold-bright);
+  }
+
+  .footer__note {
+    margin: 0.55rem 0 0;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+</style>

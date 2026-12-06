@@ -1,0 +1,281 @@
+---
+import { invitation } from "../data/invitation";
+import Icon from "./Icon.astro";
+
+const { dateLabel, timeLabel, year, message, whatsapp, firstName } = invitation;
+
+const meta = [
+  { icon: "calendar" as const, label: "Fecha", value: `${dateLabel} · ${year}` },
+  { icon: "clock" as const, label: "Hora", value: timeLabel },
+];
+
+const hasWhatsapp = Boolean(whatsapp);
+---
+
+<section class="details" id="detalles">
+  <div class="details__inner">
+    <p class="section-kicker reveal">
+      <Icon name="sparkles" size={14} strokeWidth={1.4} />
+      <span>La fiesta</span>
+    </p>
+    <h2 class="section-title reveal reveal-delay-1">Cuándo</h2>
+
+    <p class="details__to reveal reveal-delay-2" data-guest hidden>
+      <span data-guest-first></span>, {message}
+    </p>
+    <p class="details__message reveal reveal-delay-2" data-guest-default>
+      {message}
+    </p>
+
+    <ul class="meta">
+      {
+        meta.map((item, i) => (
+          <li class="meta__row">
+            <span class="meta__icon" aria-hidden="true">
+              <Icon name={item.icon} size={17} strokeWidth={1.5} />
+            </span>
+            <div class="meta__text">
+              <span class="meta__label">{item.label}</span>
+              <span class="meta__value">{item.value}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div
+      class="countdown reveal reveal-delay-3"
+      data-countdown={invitation.datetime}
+      hidden
+    >
+      <p class="countdown__label">
+        <Icon name="clock" size={13} strokeWidth={1.6} />
+        <span>Faltan</span>
+      </p>
+      <div class="countdown__grid" role="timer" aria-live="polite">
+        <div class="countdown__tick">
+          <strong data-days>0</strong>
+          <span>días</span>
+        </div>
+        <div class="countdown__tick">
+          <strong data-hours>0</strong>
+          <span>hrs</span>
+        </div>
+        <div class="countdown__tick">
+          <strong data-mins>0</strong>
+          <span>min</span>
+        </div>
+        <div class="countdown__tick">
+          <strong data-secs>0</strong>
+          <span>seg</span>
+        </div>
+      </div>
+    </div>
+
+    {
+      hasWhatsapp && (
+        <a
+          class="confirm reveal"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-confirm
+          data-wa-phone={whatsapp}
+          data-wa-host={firstName}
+        >
+          <Icon name="message-circle" size={17} strokeWidth={1.6} />
+          <span data-wa-label>Confirmar asistencia</span>
+        </a>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-countdown]");
+  if (root) {
+    const target = new Date(root.dataset.countdown ?? "").getTime();
+    const daysEl = root.querySelector("[data-days]");
+    const hoursEl = root.querySelector("[data-hours]");
+    const minsEl = root.querySelector("[data-mins]");
+    const secsEl = root.querySelector("[data-secs]");
+
+    const set = (el: Element | null, value: string) => {
+      if (!el || el.textContent === value) return;
+      el.textContent = value;
+    };
+
+    const tick = () => {
+      const diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / 86_400_000);
+      const hours = Math.floor((diff % 86_400_000) / 3_600_000);
+      const mins = Math.floor((diff % 3_600_000) / 60_000);
+      const secs = Math.floor((diff % 60_000) / 1000);
+      set(daysEl, String(days));
+      set(hoursEl, String(hours).padStart(2, "0"));
+      set(minsEl, String(mins).padStart(2, "0"));
+      set(secsEl, String(secs).padStart(2, "0"));
+      root.hidden = false;
+      if (diff === 0) window.clearInterval(timer);
+    };
+
+    tick();
+    const timer = window.setInterval(tick, 1000);
+  }
+</script>
+
+<style>
+  .details {
+    position: relative;
+    z-index: 3;
+    padding: clamp(3.5rem, 10vw, 6rem) clamp(1.35rem, 5vw, 2.5rem);
+  }
+
+  .details__inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .details__message,
+  .details__to {
+    margin: 1.1rem auto 0;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 34ch;
+  }
+
+  .details__to [data-guest-first] {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .meta {
+    margin: 2.35rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    text-align: left;
+  }
+
+  .meta__row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.95rem;
+    align-items: center;
+    padding: 0.95rem 0.15rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .meta__row:last-child {
+    border-bottom: none;
+  }
+
+  .meta__icon {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    color: var(--ink);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: transparent;
+  }
+
+  .meta__text {
+    display: grid;
+    gap: 0.12rem;
+    min-width: 0;
+  }
+
+  .meta__label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    font-family: var(--font-kicker);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .meta__value {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--gold-bright);
+    line-height: 1.25;
+  }
+
+  .countdown {
+    margin-top: 2.35rem;
+    padding: 1.15rem 0 0;
+    border-top: 1px solid rgba(212, 175, 55, 0.32);
+    background: transparent;
+  }
+
+  .countdown__label {
+    margin: 0 0 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    font-size: 0.65rem;
+    font-family: var(--font-kicker);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .countdown__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+    text-align: center;
+  }
+
+  .countdown__tick strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 6vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--gold-bright);
+  }
+
+  .countdown__tick span {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.62rem;
+    font-family: var(--font-kicker);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.65rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.3rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-kicker);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 12px 28px rgba(212, 175, 55, 0.22);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+
+  .confirm:hover {
+    box-shadow: 0 16px 34px rgba(212, 175, 55, 0.32);
+  }
+</style>

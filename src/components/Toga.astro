@@ -1,0 +1,92 @@
+---
+interface Props {
+  size?: "md" | "lg";
+  class?: string;
+}
+
+const { size = "md", class: className = "" } = Astro.props;
+---
+
+<div class:list={["toga", `toga--${size}`, className]} aria-hidden="true">
+  <span class="toga__glow"></span>
+  <svg class="toga__svg" viewBox="0 0 120 96" fill="none">
+    <!-- birrete -->
+    <path
+      d="M60 14L112 38.5L60 63L8 38.5L60 14Z"
+      fill="currentColor"
+      fill-opacity="0.95"
+    />
+    <path
+      d="M60 14L112 38.5L60 63L8 38.5L60 14Z"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+      opacity="0.35"
+    />
+    <!-- base / sombra del cap -->
+    <path
+      d="M24 46.5V62c0 0 12 14 36 14s36-14 36-14V46.5L60 63 24 46.5Z"
+      fill="currentColor"
+      fill-opacity="0.22"
+    />
+    <path
+      d="M24 46.5V62c0 0 12 14 36 14s36-14 36-14V46.5"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0.85"
+    />
+    <!-- borla -->
+    <path
+      d="M104 40.5V68"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
+    <circle cx="104" cy="72.5" r="4.2" fill="currentColor" />
+    <!-- pliegue sutil de toga -->
+    <path
+      d="M42 78c6 4 16 6 18 6s12-2 18-6"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      opacity="0.35"
+    />
+  </svg>
+</div>
+
+<style>
+  .toga {
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    margin-inline: auto;
+  }
+
+  .toga--md {
+    width: 5.5rem;
+  }
+
+  .toga--lg {
+    width: 6.75rem;
+  }
+
+  .toga__glow {
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.22), transparent 68%);
+    pointer-events: none;
+  }
+
+  .toga__svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 22px rgba(212, 175, 55, 0.28));
+  }
+</style>

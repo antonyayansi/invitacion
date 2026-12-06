@@ -1,0 +1,160 @@
+---
+import { invitation } from "../data/invitation";
+import Toga from "./Toga.astro";
+import Icon from "./Icon.astro";
+---
+
+<div class="gate" data-gate>
+  <div class="gate__inner">
+    <p class="gate__for" data-guest hidden>
+      <span class="gate__for-label">Para</span>
+      <span class="gate__for-name" data-guest-name></span>
+    </p>
+
+    <p class="gate__badge">Graduación {invitation.year}</p>
+
+    <div class="gate__toga">
+      <Toga size="md" />
+    </div>
+
+    <h1 class="gate__name">{invitation.firstName}</h1>
+    <p class="gate__tag">{invitation.dateLabel} · {invitation.timeLabel}</p>
+
+    <button type="button" class="gate__btn" data-open-invite>
+      <span class="gate__pulse" aria-hidden="true"></span>
+      <Icon name="mail" size={15} strokeWidth={2} />
+      <span>Abrir invitación</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  .gate {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    background:
+      radial-gradient(ellipse 70% 42% at 50% -8%, rgba(212, 175, 55, 0.16), transparent 58%),
+      #000000;
+  }
+
+  .gate__inner {
+    text-align: center;
+    width: min(100%, 22rem);
+    padding: 2.1rem 1.35rem 1.85rem;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    box-shadow:
+      inset 0 0 0 7px #000000,
+      inset 0 0 0 8px rgba(212, 175, 55, 0.28);
+  }
+
+  .gate__for {
+    margin: 0 0 1.25rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .gate__for-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    font-family: var(--font-kicker);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .gate__for-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 4.5vw, 1.45rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--gold-bright);
+    text-wrap: balance;
+  }
+
+  .gate__badge {
+    margin: 0 auto 1.1rem;
+    display: inline-flex;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: rgba(212, 175, 55, 0.08);
+    font-family: var(--font-kicker);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  .gate__toga {
+    margin: 1.15rem 0 0.15rem;
+  }
+
+  .gate__name {
+    margin: 0.85rem 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(3.1rem, 14vw, 4.4rem);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--gold-bright);
+  }
+
+  .gate__tag {
+    margin: 0.55rem 0 0;
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+
+  .gate__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 2rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-kicker);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    box-shadow: 0 12px 36px rgba(212, 175, 55, 0.22);
+    transition:
+      transform 0.35s var(--ease),
+      background 0.35s var(--ease);
+  }
+
+  .gate__btn:hover {
+    background: var(--accent-deep);
+  }
+
+  .gate__pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    animation: pulse-ring 2.4s var(--ease) infinite;
+    pointer-events: none;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.96);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1.12);
+      opacity: 0;
+    }
+  }
+</style>

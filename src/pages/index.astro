@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Gate from "../components/Gate.astro";
+import Music from "../components/Music.astro";
+import Confetti from "../components/Confetti.astro";
+import Guest from "../components/Guest.astro";
+import Motion from "../components/Motion.astro";
+import Hero from "../components/Hero.astro";
+import Details from "../components/Details.astro";
+import Location from "../components/Location.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout>
+  <Gate />
+  <Confetti />
+  <Music />
+  <Guest />
+  <Motion />
+  <main class="page">
+    <Hero />
+    <Details />
+    <Location />
+  </main>
+
+  <style>
+    .page {
+      position: relative;
+      z-index: 3;
+    }
+  </style>
+  <Footer />
+</Layout>
